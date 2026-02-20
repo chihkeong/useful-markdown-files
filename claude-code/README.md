@@ -1,19 +1,18 @@
-# Claude Code Custom Resources
+# Claude Code Resources
 
-Custom commands and fixes for Claude Code CLI on Windows.
+Custom commands, scripts, and troubleshooting guides for Claude Code CLI on Windows.
 
 ## Commands
 
-### vs-debug
+Custom slash commands for Claude Code.
+
+### [vs-debug](commands/vs-debug.md)
 
 Build project and launch Visual Studio 2022 for debugging.
 
 ```text
 /vs-debug <project_path>
 ```
-
-**Arguments:**
-- `project_path` - Path to .sln, .csproj, or executable file
 
 **Features:**
 - Build project in Debug configuration
@@ -22,28 +21,27 @@ Build project and launch Visual Studio 2022 for debugging.
 - Debug controls: Step Over/Into/Out, Continue, Break, Stop
 - Inspect: Call stack, local variables, breakpoints
 
-**Requirements:**
-- Visual Studio 2022
-- PowerShell 7+ (pwsh)
-- .NET SDK
+**Requirements:** Visual Studio 2022, PowerShell 7+, .NET SDK
 
-See [commands/](commands/) for installation.
+## Scripts
 
-## Hooks
+Standalone PowerShell scripts.
 
-### Windows Hook Fix
+### [fix-claude-hooks.ps1](scripts/fix-claude-hooks.ps1)
 
-Fix for `${CLAUDE_PLUGIN_ROOT}` not expanding in hook configurations on Windows.
-
-**Problem**: After Claude Code updates, plugin hooks fail with errors.
-
-**Solution**: Run the fix script or manually replace environment variables with hardcoded paths.
+Fix plugin hooks after Claude Code updates.
 
 ```powershell
 pwsh -File fix-claude-hooks.ps1
 ```
 
-See [hooks/](hooks/) for detailed documentation.
+**What it fixes:** Replaces `${CLAUDE_PLUGIN_ROOT}` with hardcoded paths in hookify, security-guidance, and ralph-wiggum plugins.
+
+## Troubleshooting
+
+### [Windows Hook Fix Guide](troubleshooting/windows-hook-fix.md)
+
+Detailed documentation for fixing `${CLAUDE_PLUGIN_ROOT}` not expanding in hook configurations on Windows.
 
 ## Installation
 
@@ -61,9 +59,6 @@ Or globally:
 C:\Users\<username>\.claude\commands\vs-debug.md
 ```
 
-### Hooks
+### Scripts
 
-After Claude Code updates, run the fix script:
-```powershell
-pwsh -File hooks/fix-claude-hooks.ps1
-```
+Run directly or copy to a location in your PATH.
