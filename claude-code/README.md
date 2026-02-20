@@ -1,6 +1,6 @@
-# Claude Code Custom Commands
+# Claude Code Custom Resources
 
-Custom slash commands for Claude Code CLI.
+Custom commands and fixes for Claude Code CLI on Windows.
 
 ## Commands
 
@@ -27,16 +27,43 @@ Build project and launch Visual Studio 2022 for debugging.
 - PowerShell 7+ (pwsh)
 - .NET SDK
 
+See [commands/](commands/) for installation.
+
+## Hooks
+
+### Windows Hook Fix
+
+Fix for `${CLAUDE_PLUGIN_ROOT}` not expanding in hook configurations on Windows.
+
+**Problem**: After Claude Code updates, plugin hooks fail with errors.
+
+**Solution**: Run the fix script or manually replace environment variables with hardcoded paths.
+
+```powershell
+pwsh -File fix-claude-hooks.ps1
+```
+
+See [hooks/](hooks/) for detailed documentation.
+
 ## Installation
 
-Copy the command file to your project's `.claude/commands/` directory:
+### Commands
+
+Copy to your project's `.claude/commands/` directory:
 
 ```bash
 mkdir -p .claude/commands
-cp vs-debug.md .claude/commands/
+cp commands/vs-debug.md .claude/commands/
 ```
 
-Or copy to your global commands directory:
+Or globally:
 ```
 C:\Users\<username>\.claude\commands\vs-debug.md
+```
+
+### Hooks
+
+After Claude Code updates, run the fix script:
+```powershell
+pwsh -File hooks/fix-claude-hooks.ps1
 ```
